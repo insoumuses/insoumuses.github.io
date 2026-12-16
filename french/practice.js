@@ -128,7 +128,7 @@ function openSounds(initial,trigger){
       const [fr,zh]=c.examples[index],pos=fr.indexOf(focus);
       const sentence=el('div','lesson-phrase');sentence.lang='fr';
       sentence.append(document.createTextNode(fr.slice(0,pos)),el('mark','',focus),document.createTextNode(fr.slice(pos+focus.length)));
-      entry.append(sentence,el('div','lesson-zh',zh),FrenchAudio.controls(c,index));
+      entry.append(sentence,el('div','lesson-zh',zh),FrenchAudio.controls(c,index,sentence));
      }
     }else for(const term of items)words.append(sample(term));
     entry.append(words);list.append(entry);

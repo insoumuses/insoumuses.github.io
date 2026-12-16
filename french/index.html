@@ -83,7 +83,7 @@ h1{font-size:clamp(27px,5vw,37px);letter-spacing:-.7px;line-height:1.3;margin:33
 .voice-preview{min-height:44px;margin:.5rem 0;color:#fff;background:#344a43}
 .voice-panel p.voice-status{font-size:.875rem;color:#415c52;margin:.15rem 0 0}
 </style>
-<link rel="stylesheet" href="practice.css">
+<link rel="stylesheet" href="practice.css?v=follow1">
 </head>
 <body>
 <div class="shell">
@@ -125,8 +125,9 @@ function encounterMap(value){return Object.assign(Object.create(null),value&&typ
 let data=load();data.encounters=encounterMap(data.encounters);if(!data.progress)data.progress={};if(!Array.isArray(data.extra))data.extra=[];if(!data.mode)data.mode='tiny';if(!data.level)data.level='A1';
 let mode=data.mode,level=data.level,round=[],at=0,shown=false,genderResult=null,roundScored=0,roundSeen=0,roundNew=0,skippedIds=new Set();
 </script>
-<script src="speech.js?v=007"></script>
-<script src="practice.js"></script>
+<script src="timings.js"></script>
+<script src="speech.js?v=follow1"></script>
+<script src="practice.js?v=follow1"></script>
 <script>
 function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data))}catch(e){toast('保存失败：浏览器存储可能已满，请先导出备份。')}}
 function todayKey(t=Date.now()){const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -208,12 +209,12 @@ if(ORIGINAL_CARDS.has(c)){
 card.append(top,mainWord,cardAudio(c,mask));
 if(mode==='gender'&&!shown){card.append(el('div','gender-hint','先凭记忆选择性别，再查看颜色与释义'));const btns=el('div','gender-options');for(let g of ['m','f']){let b=el('button','gender-answer '+(g==='m'?'blue':'red'));b.append(el('div','',g==='m'?'le · 阳性':'la · 阴性'));b.append(el('small','',g==='m'?'BLEU':'ROUGE'));b.onclick=()=>{genderResult=g;showAnswer()};btns.append(b)}card.append(btns)}
 if(!shown&&mode!=='gender'){card.append(el('div','front-help',mode==='rest'?'先听一遍、看一眼即可，不必强迫自己答对。':'还记得它的意思吗？'));const foot=el('div','front-footer'),button=el('button','main-button',mode==='rest'?'点一下，看看意思':'显示答案');button.onclick=showAnswer;foot.append(button);card.append(foot)}
-if(shown){const answer=el('section','answer');if(ORIGINAL_CARDS.has(c)){appendOriginalAnswer(answer,c)}else{answer.append(el('h2','meaning',c.zh));if(c.example){let example=el('div','ex-block');let line=el('div','ex-fr',c.example);const listen=FrenchAudio.controls(c,0);if(c.gender){const escaped=c.word.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const r=new RegExp('(?:le|la|un|une|du|des|de la|l[’\u0027])\\s+'+escaped,'i');const match=c.example.match(r);if(match){const start=match.index;line.textContent='';line.append(document.createTextNode(c.example.slice(0,start)));const mark=el('span','',match[0]);mark.style.cssText='color:'+(c.gender==='m'?'var(--blue)':'var(--red)')+';font-weight:700;';line.append(mark,document.createTextNode(c.example.slice(start+match[0].length)))}}example.append(line,el('div','ex-zh',c.translation||''),listen);answer.append(example)}if(c.tip){let note=el('div','note');note.append(el('span','star','✦'),el('span','',c.tip));answer.append(note)}}if(mode==='gender'){const result=el('div','gender-status '+(genderResult===c.gender?'correct':'wrong'),genderResult===c.gender?'✓ 性别记对了！':'↗ 这次没记住也没关系，看看正确的红蓝颜色');answer.prepend(result)}answer.append(el('div','minor','给自己一个真实的反馈，让下次复习更准确。'));card.append(answer);const rates=el('div','rate-area');if(mode==='rest'){rates.append(rateButton('看过就好','不计入已掌握','peep','peek'))}else{rates.append(rateButton('忘了','稍后再出现','again','again'),rateButton('模糊','明天再见','ok','hard'),rateButton('记住了','以后再复习','good','good'))}card.append(rates)}stage.append(card)}
+if(shown){const answer=el('section','answer');if(ORIGINAL_CARDS.has(c)){appendOriginalAnswer(answer,c)}else{answer.append(el('h2','meaning',c.zh));if(c.example){let example=el('div','ex-block');let line=el('div','ex-fr',c.example);if(c.gender){const escaped=c.word.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const r=new RegExp('(?:le|la|un|une|du|des|de la|l[’\u0027])\\s+'+escaped,'i');const match=c.example.match(r);if(match){const start=match.index;line.textContent='';line.append(document.createTextNode(c.example.slice(0,start)));const mark=el('span','',match[0]);mark.style.cssText='color:'+(c.gender==='m'?'var(--blue)':'var(--red)')+';font-weight:700;';line.append(mark,document.createTextNode(c.example.slice(start+match[0].length)))}}example.append(line,el('div','ex-zh',c.translation||''),FrenchAudio.controls(c,0,line));answer.append(example)}if(c.tip){let note=el('div','note');note.append(el('span','star','✦'),el('span','',c.tip));answer.append(note)}}if(mode==='gender'){const result=el('div','gender-status '+(genderResult===c.gender?'correct':'wrong'),genderResult===c.gender?'✓ 性别记对了！':'↗ 这次没记住也没关系，看看正确的红蓝颜色');answer.prepend(result)}answer.append(el('div','minor','给自己一个真实的反馈，让下次复习更准确。'));card.append(answer);const rates=el('div','rate-area');if(mode==='rest'){rates.append(rateButton('看过就好','不计入已掌握','peep','peek'))}else{rates.append(rateButton('忘了','稍后再出现','again','again'),rateButton('模糊','明天再见','ok','hard'),rateButton('记住了','以后再复习','good','good'))}card.append(rates)}stage.append(card)}
 function appendOriginalAnswer(answer,c){
  const block=el('div','deck-detail');block.innerHTML=c.detail;answer.append(block);
  for(const [i,[fr,zh]] of c.examples.entries()){
   const example=el('div','ex-block'), line=el('div','ex-fr',fr);line.lang='fr';
-  const listen=FrenchAudio.controls(c,i);
+  const listen=FrenchAudio.controls(c,i,line);
   example.append(line,el('div','ex-zh',zh),listen);answer.append(example);
  }
  if(c.conj){
@@ -266,7 +267,7 @@ function buildVoicePanel(){
  const auto=el('option','','自然合成音 · 007 词库');auto.value='pack';auto.disabled=!FrenchAudio.available;
  const sys=el('option','','系统朗读 · 可选声音');sys.value='system';style.append(auto,sys);
  style.value=FrenchAudio.available&&data.pronunciationSource!=='system'?'pack':'system';
- const desc=el('p','voice-status','点词卡上的喇叭，就能听到 007 词库的自然合成音。缺少音频或加载失败时，会用下方的系统声音。');
+ const desc=el('p','voice-status','点「听例句」或「慢读」，正在读的词或词组会随声音高亮。缺少音频或加载失败时，会用下方的系统声音。');
  const example=el('button','modal-btn voice-preview','试听自然合成音 · 9 秒');
  example.onclick=()=>FrenchAudio.play('Bonjour !',{url:'Petit-Rituel-Bonjour.mp3',from:0,size:94171,type:'audio/mpeg'},false,example);
  const device=el('label','voice-label');device.htmlFor='frenchVoice';

@@ -99,3 +99,8 @@ button:active:not(:disabled){transform:translateY(1px)}
 @media(max-width:380px){.brand-sub{display:none}.brand .mark{width:30px;height:32px}.brand{gap:6px}.brand-title{font-size:.93rem}.mode-btn{font-size:.8rem}}
 @media(max-width:354px){.brand .mark{display:none}.brand-title{font-size:.97rem}.topbar .top-actions{gap:4px}#soundsButton{padding-inline:7px}}
 @media(max-height:720px) and (max-width:42rem){.legend{display:none}.card{min-height:295px}.word-area{min-height:114px}h1{font-size:1.4rem;margin-top:9px}.stat{padding-block:5px}.front-help{display:none}.front-footer{padding-top:2px}}
+
+.ex-fr .now-reading,.lesson-phrase .now-reading{
+ color:#fff;background:#166350;border-radius:.18em;box-shadow:0 0 0 .07em #166350;
+ -webkit-box-decoration-break:clone;box-decoration-break:clone
+}

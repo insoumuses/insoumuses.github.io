@@ -59,7 +59,7 @@ const FrenchAudio=(()=>{
   const controller=new AbortController();pending=controller;
   const timeout=setTimeout(()=>controller.abort(),9000);
   try{
-   const res=await fetch(url,{headers:{Range:'bytes='+from+'-'+(from+size-1)},signal:controller.signal});
+   const res=await fetch(url,{referrerPolicy:'no-referrer',headers:{Range:'bytes='+from+'-'+(from+size-1)},signal:controller.signal});
    if(!res.ok)throw Error('audio unavailable');
    const bytes=await res.arrayBuffer();
    const result=res.status===206?bytes:bytes.slice(from,from+size);
